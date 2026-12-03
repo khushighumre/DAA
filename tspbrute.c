@@ -223,3 +223,50 @@ Time Complexity: Brute Force Best/Avg/Worst O(n!) | DP Best/Avg/Worst O(n^2 * 2^
 Space / Auxiliary Space: Brute Force O(n) | DP O(n * 2^n)
 Note: DP trades exponential memory O(n * 2^n) to beat Brute Force's factorial O(n!) time.
 */
+
+
+
+
+// I implemented the Travelling Salesman Problem using **Dynamic Programming with Bitmasking and Memoization**.
+
+// 1. First, I take the number of cities and the cost matrix as input. The cost matrix stores the travelling cost between every pair of cities.
+
+// 2. I use a DP table `dp[mask][pos]` to store the minimum remaining travelling cost for each state, where `mask` represents the visited cities and `pos` represents the current city.
+
+// 3. I use **bitmasking** to track visited cities. Each bit represents one city. A bit value of 1 means visited, and 0 means not visited.
+
+// 4. Initially, I set `mask = 1` and `pos = 0`, because the salesman starts from City 1.
+
+// 5. In the recursive `tsp()` function, I check whether all cities have been visited. If yes, I return the cost of travelling back to City 1.
+
+// 6. Otherwise, I check all unvisited cities, mark the selected city as visited using bitwise OR, and recursively calculate the remaining travelling cost.
+
+// 7. I add the current travelling cost to the recursive result and use the `min()` function to select the minimum-cost route.
+
+// 8. I store the calculated result in the DP table so that the same state is not calculated again. This is called memoization.
+
+// 9. Finally, I reconstruct and print the optimal route using the DP table.
+
+// The time complexity is **O(n² × 2ⁿ)** and the space complexity is **O(n × 2ⁿ)**.
+
+
+
+
+// brute
+// First, I take the number of cities and the cost matrix as input.
+
+// Then, I start the journey from City 1 and mark it as visited.
+
+// Using a recursive function, I try visiting every unvisited city one by one and calculate the travelling cost.
+
+// Whenever I visit a city, I mark it as visited and make a recursive call to explore the next city.
+
+// Once all cities are visited, I add the cost of returning to the starting city.
+
+// I compare the total cost of each possible route and update the minimum cost whenever I find a smaller one.
+
+// After exploring a route, I unmark the city using backtracking so that I can explore other possible routes.
+
+// Finally, I display the minimum travelling cost.
+
+// This way, I explore all possible routes and find the one with the minimum cost.
