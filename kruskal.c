@@ -83,3 +83,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(E^2), Average O(E^2), Worst O(E^2) [O(E log E) with fast sort + DSU]
+Space Complexity: O(V + E) | Auxiliary Space: O(V) [parent array]
+Note: Edge-based MST using Union-Find to avoid cycles; better than Prim's for sparse graphs.
+*/

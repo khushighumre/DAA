@@ -1,7 +1,8 @@
 
 #include <stdio.h>
+#include <time.h>
 
-void quickSort(int a[], int low, int high, int choice)
+void quickSort(int a[], int low, int high, int choice, int *comparisons)
 {
     if(low < high)
     {
@@ -23,6 +24,7 @@ void quickSort(int a[], int low, int high, int choice)
 
         for(j = low; j < high; j++)
         {
+            (*comparisons)++;
             if(a[j] < pivot)
             {
                 i++;
@@ -38,14 +40,15 @@ void quickSort(int a[], int low, int high, int choice)
 
         int pi = i + 1;
 
-        quickSort(a, low, pi - 1, choice);
-        quickSort(a, pi + 1, high, choice);
+        quickSort(a, low, pi - 1, choice, comparisons);
+        quickSort(a, pi + 1, high, choice, comparisons);
     }
 }
 
 int main()
 {
-    int a[100], n, choice, i;
+    int a[100], copy[100], n, i;
+    const char *names[] = {"First Pivot", "Last Pivot", "Middle Pivot"};
 
     printf("Enter number of elements: ");
     scanf("%d", &n);
@@ -54,21 +57,30 @@ int main()
     for(i = 0; i < n; i++)
         scanf("%d", &a[i]);
 
-    printf("1. First Pivot\n2. Last Pivot\n3. Middle Pivot\n");
-    printf("Enter choice: ");
-    scanf("%d", &choice);
-
-    if(choice < 1 || choice > 3)
+    printf("\nPivot Strategy Comparison:\n");
+    for(int choice = 1; choice <= 3; choice++)
     {
-        printf("Invalid choice");
-        return 0;
+        for(i = 0; i < n; i++)
+            copy[i] = a[i];
+
+        int cmp = 0;
+        clock_t start = clock();
+        quickSort(copy, 0, n - 1, choice, &cmp);
+        clock_t end = clock();
+
+        printf("%s -> Comparisons: %d, Time: %f s\n",
+               names[choice - 1], cmp, ((double)(end - start)) / CLOCKS_PER_SEC);
     }
 
-    quickSort(a, 0, n - 1, choice);
-
-    printf("Sorted array: ");
+    printf("\nSorted array: ");
     for(i = 0; i < n; i++)
-        printf("%d ", a[i]);
+        printf("%d ", copy[i]);
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n log n), Average O(n log n), Worst O(n^2)
+Space Complexity: O(n) | Auxiliary Space: O(log n) avg, O(n) worst [recursion stack]
+Note: Middle/random pivot avoids O(n^2) worst case on sorted arrays unlike first/last pivot.
+*/

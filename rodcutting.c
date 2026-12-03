@@ -31,3 +31,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n^2), Average O(n^2), Worst O(n^2)
+Space Complexity: O(n) | Auxiliary Space: O(n) [dp array]
+Note: Similar to Unbounded Knapsack (piece lengths can repeat), unlike 0/1 Knapsack.
+*/

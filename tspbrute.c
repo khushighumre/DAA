@@ -217,3 +217,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Brute Force Best/Avg/Worst O(n!) | DP Best/Avg/Worst O(n^2 * 2^n)
+Space / Auxiliary Space: Brute Force O(n) | DP O(n * 2^n)
+Note: DP trades exponential memory O(n * 2^n) to beat Brute Force's factorial O(n!) time.
+*/

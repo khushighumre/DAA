@@ -43,7 +43,10 @@ int main()
     // Schedule jobs
     for(int i = 0; i < n; i++)
     {
-        for(int j = job[i].deadline; j >= 1; j--)
+        int limit = (job[i].deadline < n) ? job[i].deadline : n;
+        if(limit > 100) limit = 100;
+
+        for(int j = limit; j >= 1; j--)
         {
             if(slot[j] == 0)
             {
@@ -66,3 +69,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n^2), Average O(n^2), Worst O(n^2) [O(n log n) using DSU]
+Space Complexity: O(n) | Auxiliary Space: O(n) [slot array]
+Note: Greedy schedules highest-profit jobs first into the latest free slot <= deadline.
+*/

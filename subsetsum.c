@@ -39,3 +39,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n * target), Average O(n * target), Worst O(n * target) [pseudo-polynomial]
+Space Complexity: O(n * target) | Auxiliary Space: O(n * target) [dp table; O(target) with 1D DP]
+Note: Special case of 0/1 Knapsack decision; DP avoids O(2^n) backtracking for moderate target.
+*/

@@ -68,3 +68,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(V^2), Average O(V^2), Worst O(V^2) [O(E log V) with min-heap]
+Space Complexity: O(V^2) | Auxiliary Space: O(V) [visited array]
+Note: Vertex-based MST growing one component; better than Kruskal's for dense graphs.
+*/

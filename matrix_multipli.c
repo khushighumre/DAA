@@ -1,10 +1,12 @@
 
 #include <stdio.h>
+#include <time.h>
 
 int main()
 {
     int a[10][10], b[10][10], c[10][10];
     int r1, c1, r2, c2, i, j, k;
+    int ops = 0;
 
     printf("Enter rows and columns of first matrix: ");
     scanf("%d%d", &r1, &c1);
@@ -28,6 +30,7 @@ int main()
         for(j = 0; j < c2; j++)
             scanf("%d", &b[i][j]);
 
+    clock_t start = clock();
     for(i = 0; i < r1; i++)
     {
         for(j = 0; j < c2; j++)
@@ -35,9 +38,13 @@ int main()
             c[i][j] = 0;
 
             for(k = 0; k < c1; k++)
+            {
                 c[i][j] += a[i][k] * b[k][j];
+                ops++;
+            }
         }
     }
+    clock_t end = clock();
 
     printf("Resultant matrix:\n");
     for(i = 0; i < r1; i++)
@@ -48,5 +55,15 @@ int main()
         printf("\n");
     }
 
+    printf("\nScalar Multiplications = %d\n", ops);
+    printf("Execution Time = %f s\n", ((double)(end - start)) / CLOCKS_PER_SEC);
+    printf("Time Complexity: O(r1 * c1 * c2) (O(n^3) for n x n)\n");
+    printf("Space Complexity: O(r1*c1 + r2*c2 + r1*c2) (O(n^2) for n x n)\n");
+
     return 0;
 }
+
+/*
+Time Complexity: Best O(r1*c1*c2), Average O(r1*c1*c2), Worst O(r1*c1*c2) [O(n^3) for n x n]
+Space Complexity: O(r1*c1 + r2*c2 + r1*c2) | Auxiliary Space: O(r1*c2) [output matrix]
+*/

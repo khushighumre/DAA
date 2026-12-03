@@ -1,17 +1,11 @@
 
 #include <stdio.h>
 
-int main()
+void insertionSort(int a[], int n, int *comparisons, int *shifts)
 {
-    int a[100], n, i, j, key;
-    int comparisons = 0, shifts = 0;
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter elements: ");
-    for(i = 0; i < n; i++)
-        scanf("%d", &a[i]);
+    int i, j, key;
+    *comparisons = 0;
+    *shifts = 0;
 
     for(i = 1; i < n; i++)
     {
@@ -20,12 +14,12 @@ int main()
 
         while(j >= 0)
         {
-            comparisons++;
+            (*comparisons)++;
 
             if(a[j] > key)
             {
                 a[j + 1] = a[j];
-                shifts++;
+                (*shifts)++;
                 j--;
             }
             else
@@ -34,13 +28,42 @@ int main()
 
         a[j + 1] = key;
     }
+}
+
+int main()
+{
+    int a[100], rev[100], n, i;
+    int comparisons, shifts;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    insertionSort(a, n, &comparisons, &shifts);
 
     printf("Sorted array: ");
     for(i = 0; i < n; i++)
         printf("%d ", a[i]);
 
-    printf("\nComparisons = %d", comparisons);
-    printf("\nShifts = %d", shifts);
+    printf("\nGiven/Average Case -> Comparisons = %d, Shifts = %d", comparisons, shifts);
+
+    insertionSort(a, n, &comparisons, &shifts);
+    printf("\nBest Case (Sorted)  -> Comparisons = %d, Shifts = %d", comparisons, shifts);
+
+    for(i = 0; i < n; i++)
+        rev[i] = a[n - 1 - i];
+
+    insertionSort(rev, n, &comparisons, &shifts);
+    printf("\nWorst Case (Reverse)-> Comparisons = %d, Shifts = %d\n", comparisons, shifts);
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n), Average O(n^2), Worst O(n^2)
+Space Complexity: O(n) | Auxiliary Space: O(1)
+Note: Stable and adaptive; faster than Bubble Sort on nearly sorted arrays.
+*/

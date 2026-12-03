@@ -65,3 +65,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n), Average O(n), Worst O(n^2) [bad pivot on sorted array]
+Space Complexity: O(n) | Auxiliary Space: O(log n) avg, O(n) worst [recursion stack]
+Note: Quickselect finds kth smallest in O(n) average time, faster than sorting O(n log n).
+*/

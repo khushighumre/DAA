@@ -1,5 +1,6 @@
 
 #include <stdio.h>
+#include <time.h>
 
 // 1. Sorting Approach
 int sorting(int a[], int n)
@@ -32,16 +33,17 @@ int sorting(int a[], int n)
 }
 
 // 2. Divide and Conquer
-int divideConquer(int a[], int low, int high)
+int divideConquer(int a[], int low, int high, int *cmp)
 {
     if(low == high)
         return a[low];
 
     int mid = (low + high) / 2;
 
-    int left = divideConquer(a, low, mid);
-    int right = divideConquer(a, mid + 1, high);
+    int left = divideConquer(a, low, mid, cmp);
+    int right = divideConquer(a, mid + 1, high, cmp);
 
+    (*cmp)++;
     if(left == right)
         return left;
 
@@ -49,6 +51,7 @@ int divideConquer(int a[], int low, int high)
 
     for(int i = low; i <= high; i++)
     {
+        (*cmp) += 2;
         if(a[i] == left) c1++;
         if(a[i] == right) c2++;
     }
@@ -86,17 +89,21 @@ int boyerMoore(int a[], int n)
 }
 
 // 4. Simple Counting
-int simpleCounting(int a[], int n)
+int simpleCounting(int a[], int n, int *cmp)
 {
     int count;
+    *cmp = 0;
 
     for(int i = 0; i < n; i++)
     {
         count = 0;
 
         for(int j = 0; j < n; j++)
+        {
+            (*cmp)++;
             if(a[i] == a[j])
                 count++;
+        }
 
         if(count > n / 2)
             return a[i];
@@ -122,7 +129,11 @@ int main()
     else
         printf("\nSorting: No majority element");
 
-    result = divideConquer(a, 0, n - 1);
+    int dcCmp = 0, scCmp = 0;
+    clock_t start = clock();
+    result = divideConquer(a, 0, n - 1, &dcCmp);
+    clock_t end = clock();
+    double dcTime = ((double)(end - start)) / CLOCKS_PER_SEC;
     if(result != -1)
         printf("\nDivide and Conquer: %d", result);
     else
@@ -134,11 +145,24 @@ int main()
     else
         printf("\nBoyer-Moore: No majority element");
 
-    result = simpleCounting(a, n);
+    start = clock();
+    result = simpleCounting(a, n, &scCmp);
+    end = clock();
+    double scTime = ((double)(end - start)) / CLOCKS_PER_SEC;
     if(result != -1)
         printf("\nSimple Counting: %d", result);
     else
         printf("\nSimple Counting: No majority element");
 
+    printf("\n\nComparison (Divide & Conquer vs Simple Counting):");
+    printf("\nDivide & Conquer -> Comparisons: %d, Time: %f s, Complexity: O(n log n)", dcCmp, dcTime);
+    printf("\nSimple Counting  -> Comparisons: %d, Time: %f s, Complexity: O(n^2)\n", scCmp, scTime);
+
     return 0;
 }
+
+/*
+Time Complexity: D&C O(n log n) [Best/Avg/Worst] | Simple Counting Best O(n), Avg/Worst O(n^2) | Boyer-Moore O(n)
+Space Complexity: O(n) | Auxiliary Space: D&C O(log n) [stack], Simple Counting O(1), Boyer-Moore O(1)
+Note: Majority element appears > n/2 times; Boyer-Moore is optimal (O(n) time, O(1) space).
+*/

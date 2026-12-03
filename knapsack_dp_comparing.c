@@ -56,3 +56,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(t * n * W), Average O(t * n * W), Worst O(t * n * W)
+Space Complexity: O(n * W) | Auxiliary Space: O(n * W) [dp table]
+Note: Unlike Fractional Knapsack (Greedy), 0/1 Knapsack requires DP because items cannot be split.
+*/

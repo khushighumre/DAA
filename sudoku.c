@@ -91,4 +91,10 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(1), Average O(9^k), Worst O(9^k) [k = empty cells, <= 81]
+Space Complexity: O(1) | Auxiliary Space: O(1) [fixed 9x9 grid, depth <= 81]
+Note: Backtracking checks row, column, and 3x3 subgrid constraints before recursing.
+*/
      

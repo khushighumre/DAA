@@ -147,3 +147,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n^2), Average O(n^2), Worst O(n^2) [O(n log n) with min-heap]
+Space Complexity: O(n) | Auxiliary Space: O(n) [Huffman tree + code array]
+Note: Generates optimal prefix-free variable-length codes (shorter for frequent chars).
+*/

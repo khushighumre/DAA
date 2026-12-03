@@ -1,5 +1,6 @@
 
 #include <stdio.h>
+#include <time.h>
 
 int fibonacciRecursive(int n)
 {
@@ -37,13 +38,31 @@ int main()
         return 0;
     }
 
+    clock_t start, end;
+
+    start = clock();
     printf("Recursive: ");
     for(int i = 0; i < n; i++)
         printf("%d ", fibonacciRecursive(i));
+    end = clock();
+    double recTime = ((double)(end - start)) / CLOCKS_PER_SEC;
 
     printf("\n");
 
+    start = clock();
     fibonacciDP(n);
+    end = clock();
+    double dpTime = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+    printf("\n\nComparison:\n");
+    printf("Recursive -> Time: %f s (O(2^n)), Space: O(n) call stack\n", recTime);
+    printf("DP        -> Time: %f s (O(n)),   Space: O(n) array\n", dpTime);
 
     return 0;
 }
+
+/*
+Time Complexity: Recursive O(2^n) | DP Best/Avg/Worst O(n)
+Space / Auxiliary Space: Recursive O(n) [call stack] | DP O(n) [dp array; O(1) possible]
+Note: DP stores results to avoid recomputing overlapping subproblems in recursion.
+*/

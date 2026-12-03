@@ -218,3 +218,9 @@ int main()
 
     return 0;                  // End the program successfully
 }
+
+/*
+Time Complexity: Best O(n^2 * 2^n), Average O(n^2 * 2^n), Worst O(n^2 * 2^n)
+Space Complexity: O(n * 2^n) | Auxiliary Space: O(n * 2^n) [dp table + O(n) stack]
+Note: Held-Karp DP finds the shortest Hamiltonian cycle much faster than Brute Force O(n!).
+*/

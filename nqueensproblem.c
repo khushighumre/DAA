@@ -73,3 +73,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n!), Average O(n!), Worst O(n!)
+Space Complexity: O(n^2) | Auxiliary Space: O(n^2) [board + O(n) call stack]
+Note: Backtracking prunes unsafe queen placements early instead of testing all n^n states.
+*/

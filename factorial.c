@@ -1,5 +1,6 @@
 
 #include <stdio.h>
+#include <time.h>
 
 long long factorialIterative(int n)
 {
@@ -32,8 +33,33 @@ int main()
         return 0;
     }
 
-    printf("Iterative Factorial = %lld\n", factorialIterative(n));
-    printf("Recursive Factorial = %lld\n", factorialRecursive(n));
+    clock_t start, end;
+    volatile long long iterFact = 0, recFact = 0;
+
+    start = clock();
+    for(int i = 0; i < 100000; i++)
+        iterFact = factorialIterative(n);
+    end = clock();
+    double iterTime = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+    start = clock();
+    for(int i = 0; i < 100000; i++)
+        recFact = factorialRecursive(n);
+    end = clock();
+    double recTime = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+    printf("Iterative Factorial = %lld\n", iterFact);
+    printf("Recursive Factorial = %lld\n", recFact);
+
+    printf("\nComplexity Comparison:\n");
+    printf("Iterative -> Time: O(n), Space: O(1), Time (100k runs): %f s\n", iterTime);
+    printf("Recursive -> Time: O(n), Space: O(n), Time (100k runs): %f s\n", recTime);
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n), Average O(n), Worst O(n) [both iterative and recursive]
+Space / Auxiliary Space: Iterative O(1) | Recursive O(n) [call stack]
+Note: Iterative is preferred in practice as it avoids recursion stack overhead.
+*/

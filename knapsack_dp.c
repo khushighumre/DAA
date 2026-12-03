@@ -67,3 +67,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n * W), Average O(n * W), Worst O(n * W)
+Space Complexity: O(n * W) | Auxiliary Space: O(n * W) [dp table]
+Note: Knapsack maximizes value within capacity W; 0/1 takes whole items (needs DP), unlike Fractional Knapsack (allows splitting, solved by Greedy).
+*/

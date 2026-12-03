@@ -69,3 +69,9 @@ int main()
 
     return 0;
 }
+
+/*
+Time Complexity: Best O(n^2), Average O(m^n), Worst O(m^n) [NP-complete backtracking]
+Space Complexity: O(n^2) | Auxiliary Space: O(n) [color array + call stack]
+Note: Assigns <= m colors so adjacent nodes differ, stopping at the first valid coloring.
+*/
